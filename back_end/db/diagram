@@ -1,0 +1,61 @@
+erDiagram
+  USERS ||--o{ DIARYENTRIES : "1 user writes many entries"
+  USERS ||--o{ MEDICATIONS  : "1 user has many medications"
+  USERS ||--o{ EXERCISES    : "1 user logs many exercises"
+  USERS ||--o{ SLEEP_LOGS   : "1 user logs many sleep rows"
+  USERS ||--o{ ATE_VEGS     : "1 user logs many veg rows"
+
+  USERS {
+    INT user_id PK
+    VARCHAR username
+    VARCHAR password
+    VARCHAR email
+    DATETIME created_at
+    VARCHAR user_level
+  }
+
+  DIARYENTRIES {
+    INT entry_id PK
+    INT user_id FK
+    DATE entry_date
+    VARCHAR mood
+    DECIMAL weight
+    INT sleep_hours
+    TEXT notes
+    DATETIME created_at
+  }
+
+  MEDICATIONS {
+    INT medication_id PK
+    INT user_id FK
+    VARCHAR name
+    VARCHAR dosage
+    VARCHAR frequency
+    DATE start_date
+    DATE end_date
+  }
+
+  EXERCISES {
+    INT exercise_id PK
+    INT user_id FK
+    VARCHAR type
+    INT duration
+    VARCHAR intensity
+    DATE date
+  }
+
+  SLEEP_LOGS {
+    INT sleep_logs_id PK
+    INT user_id FK
+    INT hours
+    VARCHAR feeling
+    DATE sleep_date
+  }
+
+  ATE_VEGS {
+    INT ate_vegs_id PK
+    INT user_id FK
+    VARCHAR ate
+    VARCHAR ammount
+    DATE ate_date
+  }
